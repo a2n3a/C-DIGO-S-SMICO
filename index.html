@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CÓDIGO SÍSMICO - Quiz Vetores Java</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+        
+        :root {
+            --primary: #2a2f4c;
+            --secondary: #7b2d8f;
+            --accent: #e94584;
+            --dark: #0f121b;
+            --light: #e2e8f0;
+        }
+        
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background-color: var(--dark);
+            color: var(--light);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(123, 45, 143, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(233, 69, 132, 0.1) 0%, transparent 20%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .glow {
+            text-shadow: 0 0 10px rgba(233, 69, 132, 0.7);
+        }
+        
+        .glow-box {
+            box-shadow: 0 0 15px rgba(233, 69, 132, 0.5);
+        }
+        
+        .code-bg {
+            background-color: #1a1a2e;
+            border-left: 3px solid var(--accent);
+        }
+        
+        .terminal {
+            background-color: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(74, 222, 128, 0.2);
+            font-family: 'Share Tech Mono', monospace;
+            position: relative;
+        }
+        
+        .terminal::before {
+            content: "TERMINAL - SISMO DETECÇÃO";
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background: var(--dark);
+            padding: 0 10px;
+            color: var(--accent);
+            font-size: 0.8rem;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+        
+        .option-container {
+            transition: all 0.3s ease;
+        }
+        
+        .option-container:hover {
+            transform: translateX(5px);
+        }
+        
+        .correct {
+            background-color: rgba(74, 222, 128, 0.3) !important;
+            border-color: rgba(74, 222, 128, 0.8) !important;
+        }
+        
+        .incorrect {
+            background-color: rgba(248, 113, 113, 0.3) !important;
+            border-color: rgba(248, 113, 113, 0.8) !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Cabeçalho -->
+        <header class="flex flex-col items-center mb-8">
+            <div class="relative w-full flex justify-center mb-4">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/207ccc6a-f1aa-497d-a695-17c0dacced8a.png" alt="Tela de computador futurista com códigos Java flutuando em um fundo escuro, com alertas vermelhos piscando" class="w-full h-auto rounded-lg glow-box" />
+                <div class="absolute bottom-4 left-0 right-0 text-center p-4">
+                    <h1 class="text-4xl md:text-5xl font-bold text-center mb-2 glow text-accent font-orbitron">
+                        <span class="text-white">CÓDIGO</span> 
+                        <span class="text-purple-400">SÍSMICO</span>
+                    </h1>
+                    <p class="text-sm md:text-base text-gray-300">
+                        Desative os vetores maliciosos antes que causem falsos alarmes globais!
+                    </p>
+                </div>
+            </div>
+            
+            <div class="w-full terminal p-6 rounded-lg mb-6">
+                <div class="flex items-center mb-4">
+                    <span class="text-green-400 mr-2">$</span>
+                    <span class="text-cyan-300 blink">bundle exec scan --frequencies --java</span>
+                </div>
+                <div class="text-red-400 mb-2">
+                    ALERTA: VETORES DETECTADOS NOS SINAIS SÍSMICOS
+                </div>
+                <div class="text-yellow-300">
+                    <p>> <span class="text-green-300">Lucas Dante</span>: Por ordem do CSN (Centro de Segurança de Nodes), você está autorizado a agir.</p>
+                    <p>> Operador: Elimine os vetores Java ocultos para restaurar o sistema.</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Personagem -->
+        <div class="flex items-start bg-gray-800 rounded-lg p-4 mb-8 glow-box">
+            <div class="flex-shrink-0 mr-4">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4edb1548-f7da-40a4-99df-b613e237ed49.png" alt="Retrato de Lucas Dante, hacker especialista com óculos de alta tecnologia e capuz preto, com um fundo de tela holográfica" class="w-24 h-24 rounded-full border-2 border-purple-500" />
+            </div>
+            <div class="flex-grow">
+                <h3 class="text-xl font-bold text-purple-300 mb-1">Lucas Dante</h3>
+                <p class="text-sm text-gray-300 mb-2">Hacker Geocodificador da Resistência</p>
+                <div class="bg-gray-900 p-3 rounded-lg text-sm">
+                    <p class="text-green-300 italic">"Cada vetor que você corrige é um falso alarme prevenido. Vamos desvendar esse código antes que o sistema todo entre em colapso."</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progresso e Pontuação -->
+        <div class="flex justify-between items-center mb-6">
+            <div class="bg-gray-800 px-4 py-2 rounded-lg">
+                <span class="text-gray-300">Missão:</span>
+                <span class="font-bold text-white ml-2">Filtrar vetores</span>
+            </div>
+            <div class="bg-gray-800 px-4 py-2 rounded-lg">
+                <span class="text-gray-300">Progresso:</span>
+                <span class="font-bold text-purple-300 ml-2" id="progress">0/5</span>
+            </div>
+            <div class="bg-gray-800 px-4 py-2 rounded-lg">
+                <span class="text-gray-300">Próxima frequência em:</span>
+                <span class="font-bold text-red-400 ml-2" id="timer">30s</span>
+            </div>
+        </div>
+
+        <!-- Container do Quiz -->
+        <div id="quiz-container" class="bg-gray-900 rounded-lg overflow-hidden glow-box transition-all duration-500">
+            <div class="p-6">
+                <h2 class="text-2xl font-bold mb-6 text-center text-purple-300" id="question-title">Configurando Scanner de Frequência</h2>
+                
+                <div class="code-bg p-4 rounded-lg mb-6 relative">
+                    <div class="flex absolute top-2 left-2">
+                        <span class="w-3 h-3 rounded-full bg-red-500 mr-2"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500 mr-2"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                    </div>
+                    <pre id="question-code" class="overflow-x-auto text-green-300 font-mono text-sm pt-6"></pre>
+                </div>
+                
+                <div id="options-container" class="grid gap-3"></div>
+                
+                <div class="flex justify-between items-center mt-6">
+                    <button id="hint-btn" class="px-4 py-2 bg-gray-700 text-gray-300 rounded-lg text-sm hover:bg-gray-600 transition">
+                        Pedir ajuda a Lucas
+                    </button>
+                    <button id="next-btn" class="px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition hidden">
+                        Próxima frequência
+                    </button>
+                </div>
+            </div>
+            
+            <div id="feedback" class="hidden p-4 border-t border-gray-800"></div>
+        </div>
+        
+        <!-- Resultado Final -->
+        <div id="result-container" class="hidden bg-gray-900 rounded-lg p-8 text-center glow-box mt-6">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/51f6f26d-e984-474e-9b84-5d4aaebc2184.png" alt="Resultado da missão mostrando uma interface de computador com uma barra de progresso completa e um selo de missão concluída" class="mx-auto mb-6 rounded-lg" />
+            <h2 class="text-3xl font-bold mb-4 text-purple-300" id="result-title">Missão Concluída!</h2>
+            <p class="text-xl mb-6 text-gray-300" id="result-message"></p>
+            <button id="restart-btn" class="px-8 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition text-lg font-bold">
+                Reiniciar varredura
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Variáveis do jogo
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timer = 30;
+        let timerInterval;
+        let usedQuestions = [];
+        
+        // Perguntas sobre vetores em Java
+        const questions = [
+            {
+                title: "Ativação do vetor sísmico",
+                code: `// Código encontrado na frequência 104.7MHz\nint[] vetorSismico = new int[5];\n\nfor(int i = 0; i < 6; i++) {\n    vetorSismico[i] = i * 2;\n}`,
+                options: [
+                    "O código está correto e não causará problemas",
+                    "Erro: Acesso a índice inválido (ArrayIndexOutOfBoundsException)",
+                    "O vetor deveria ser declarado com var[]",
+                    "Falta inicializar o vetor com valores"
+                ],
+                correct: 1,
+                explanation: "O código tenta acessar vetorSismico[5], mas o vetor tem tamanho 5 (índices 0 a 4). Isso causará um ArrayIndexOutOfBoundsException."
+            },
+            {
+                title: "Análise de dados sísmicos",
+                code: `// Padrão em 88.5MHz\nint[] dados = {8, 5, 3, 9, 1};\nint maior = dados[0];\n\nfor(int i = 1; i < dados.length; i++) {\n    if(dados[i] > maior) {\n        maior = dados[i];\n    }\n}`,
+                options: [
+                    "O código calcula a média dos valores",
+                    "O código encontra o maior valor no vetor",
+                    "O código inverte a ordem do vetor",
+                    "O código soma todos os elementos"
+                ],
+                correct: 1,
+                explanation: "O código percorre o vetor comparando cada elemento com a variável 'maior', atualizando quando encontra um valor maior."
+            },
+            {
+                title: "Interferência na matriz de frequência",
+                code: `// Interferência detectada em 92.3MHz\nint[][] matriz = new int[3][];\nmatriz[0] = new int[2];\nmatriz[1] = new int[3];\nmatriz[2] = new int[1];\n\nmatriz[0][1] = 7;`,
+                options: [
+                    "Matriz irregular - cada linha pode ter tamanho diferente",
+                    "Erro: Todas as linhas devem ter o mesmo tamanho",
+                    "Matriz deve ser inicializada com {}",
+                    "Falta informar o tamanho na primeira declaração"
+                ],
+                correct: 0,
+                explanation: "Em Java, matrizes podem ser irregulares, onde cada linha pode ter um número diferente de colunas."
+            },
+            {
+                title: "Decodificação de sinal",
+                code: `// Sinal criptografado em 106.1MHz\nString[] palavras = {"sismo", "falso", "alarme"};\nStringBuilder sb = new StringBuilder();\n\nfor(String palavra : palavras) {\n    sb.append(palavra.charAt(0));\n}`,
+                options: [
+                    "Resultado: 'sismo falso alarme'",
+                    "Resultado: 'sfa'",
+                    "Resultado: 'sismofalsoalarme'",
+                    "Resultado: Concatena todas as primeiras letras"
+                ],
+                correct: 1,
+                explanation: "O loop percorre cada palavra e pega o primeiro caractere (charAt(0)), resultando na string 'sfa'."
+            },
+            {
+                title: "Frequência primária corrompida",
+                code: `// Código malicioso em 99.9MHz\nint[] valores = {5, 3, 8, 2};\nArrays.sort(valores);\n\nSystem.out.println(valores[1]);`,
+                options: [
+                    "Imprime o primeiro valor: 5",
+                    "Imprime o valor médio: 3",
+                    "Imprime o segundo menor valor: 3",
+                    "Imprime o maior valor: 8"
+                ],
+                correct: 2,
+                explanation: "Após ordenar, o vetor fica [2, 3, 5, 8]. O índice 1 (segunda posição) contém o valor 3."
+            }
+        ];
+        
+        // Elementos DOM
+        const quizContainer = document.getElementById('quiz-container');
+        const resultContainer = document.getElementById('result-container');
+        const questionTitle = document.getElementById('question-title');
+        const questionCode = document.getElementById('question-code');
+        const optionsContainer = document.getElementById('options-container');
+        const nextBtn = document.getElementById('next-btn');
+        const hintBtn = document.getElementById('hint-btn');
+        const feedback = document.getElementById('feedback');
+        const progressText = document.getElementById('progress');
+        const timerText = document.getElementById('timer');
+        const resultTitle = document.getElementById('result-title');
+        const resultMessage = document.getElementById('result-message');
+        const restartBtn = document.getElementById('restart-btn');
+        
+        // Iniciar quiz
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            updateProgress();
+            startTimer();
+            showQuestion();
+        }
+        
+        // Mostrar pergunta atual
+        function showQuestion() {
+            resetState();
+            const question = questions[currentQuestionIndex];
+            questionTitle.textContent = question.title;
+            questionCode.textContent = question.code;
+            
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.classList.add('option-container', 'w-full', 'p-4', 'text-left', 'bg-gray-800', 'rounded-lg', 'border', 'border-gray-700', 'hover:bg-gray-750', 'transition');
+                button.innerHTML = option;
+                button.addEventListener('click', () => selectAnswer(index));
+                optionsContainer.appendChild(button);
+            });
+        }
+        
+        // Resetar estado para nova pergunta
+        function resetState() {
+            nextBtn.classList.add('hidden');
+            feedback.classList.add('hidden');
+            feedback.innerHTML = '';
+            optionsContainer.innerHTML = '';
+            clearTimer();
+            timer = 30;
+            updateTimerDisplay();
+        }
+        
+        // Selecionar resposta
+        function selectAnswer(selectedIndex) {
+            const question = questions[currentQuestionIndex];
+            const options = optionsContainer.children;
+            const correctIndex = question.correct;
+            
+            // Desabilitar todos os botões
+            for (let i = 0; i < options.length; i++) {
+                options[i].disabled = true;
+            }
+            
+            // Marcar resposta correta/incorreta
+            if (selectedIndex === correctIndex) {
+                options[selectedIndex].classList.add('correct');
+                score++;
+            } else {
+                options[selectedIndex].classList.add('incorrect');
+                options[correctIndex].classList.add('correct');
+            }
+            
+            // Mostrar explicação
+            feedback.innerHTML = `
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 mr-3 text-2xl">
+                        ${selectedIndex === correctIndex ? '✓' : '✗'}
+                    </div>
+                    <div>
+                        <p class="${selectedIndex === correctIndex ? 'text-green-400' : 'text-red-400'} font-bold mb-2">
+                            ${selectedIndex === correctIndex ? 'Frequência limpa!' : 'Interferência detectada!'}
+                        </p>
+                        <p class="text-gray-300">${question.explanation}</p>
+                    </div>
+                </div>
+            `;
+            feedback.classList.remove('hidden');
+            
+            // Mostrar botão próximo
+            nextBtn.classList.remove('hidden');
+            clearTimer();
+        }
+        
+        // Próxima pergunta ou finalizar quiz
+        function nextQuestion() {
+            currentQuestionIndex++;
+            updateProgress();
+            
+            if (currentQuestionIndex < questions.length) {
+                showQuestion();
+                startTimer();
+            } else {
+                showResult();
+            }
+        }
+        
+        // Mostrar resultado final
+        function showResult() {
+            quizContainer.classList.add('hidden');
+            resultContainer.classList.remove('hidden');
+            
+            const percentage = Math.round((score / questions.length) * 100);
+            
+            if (percentage >= 80) {
+                resultTitle.textContent = "Missão Cumprida!";
+                resultMessage.textContent = `Você neutralizou ${percentage}% dos vetores maliciosos! O sistema sísmico está seguro agora.`;
+            } else if (percentage >= 50) {
+                resultTitle.textContent = "Missão Parcial";
+                resultMessage.textContent = `Você neutralizou ${percentage}% dos vetores. Ainda há alguns falsos alarmes ocorrendo.`;
+            } else {
+                resultTitle.textContent = "Missão Falhou";
+                resultMessage.textContent = `Apenas ${percentage}% dos vetores foram neutralizados. Os falsos alarmes continuam!`;
+            }
+        }
+        
+        // Atualizar progresso
+        function updateProgress() {
+            progressText.textContent = `${currentQuestionIndex + 1}/${questions.length}`;
+        }
+        
+        // Timer
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timer--;
+                updateTimerDisplay();
+                
+                if (timer <= 0) {
+                    clearTimer();
+                    handleTimeout();
+                }
+            }, 1000);
+        }
+        
+        function clearTimer() {
+            clearInterval(timerInterval);
+        }
+        
+        function updateTimerDisplay() {
+            timerText.textContent = `${timer}s`;
+            
+            if (timer <= 10) {
+                timerText.classList.add('text-red-400', 'pulse');
+                timerText.classList.remove('text-yellow-300');
+            } else if (timer <= 20) {
+                timerText.classList.add('text-yellow-300');
+                timerText.classList.remove('text-red-400', 'pulse');
+            } else {
+                timerText.classList.remove('text-yellow-300', 'text-red-400', 'pulse');
+            }
+        }
+        
+        function handleTimeout() {
+            const options = optionsContainer.children;
+            const question = questions[currentQuestionIndex];
+            const correctIndex = question.correct;
+            
+            // Desabilitar todos os botões
+            for (let i = 0; i < options.length; i++) {
+                options[i].disabled = true;
+            }
+            
+            // Mostrar resposta correta
+            options[correctIndex].classList.add('correct');
+            
+            // Mostrar feedback
+            feedback.innerHTML = `
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 mr-3 text-2xl">⌛</div>
+                    <div>
+                        <p class="text-yellow-400 font-bold mb-2">Tempo esgotado!</p>
+                        <p class="text-gray-300">${question.explanation}</p>
+                    </div>
+                </div>
+            `;
+            feedback.classList.remove('hidden');
+            
+            // Mostrar botão próximo
+            nextBtn.classList.remove('hidden');
+        }
+        
+        // Event listeners
+        nextBtn.addEventListener('click', nextQuestion);
+        
+        restartBtn.addEventListener('click', () => {
+            quizContainer.classList.remove('hidden');
+            resultContainer.classList.add('hidden');
+            startQuiz();
+        });
+        
+        hintBtn.addEventListener('click', () => {
+            // Dica do Lucas Dante
+            const currentQuestion = questions[currentQuestionIndex];
+            const randomTip = [
+                `"Analise os índices do vetor com cuidado."`,
+                `"Qual operação esse código está tentando realizar?"`,
+                `"Lembre-se que arrays em Java são de tamanho fixo."`,
+                `"Verifique os limites do loop em relação ao tamanho do vetor."`
+            ][Math.floor(Math.random() * 4)];
+            
+            feedback.innerHTML = `
+                <div class="flex items-start bg-gray-800 rounded-lg p-3">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/57e267b0-b24a-4ac4-bde8-0f4b5f11b38f.png" alt="Ícone de Lucas Dante com um símbolo de ajuda" class="w-10 h-10 rounded-full mr-3" />
+                    <div>
+                        <p class="text-purple-300 font-bold mb-1">Lucas diz:</p>
+                        <p class="text-gray-300">${randomTip}</p>
+                    </div>
+                </div>
+            `;
+            feedback.classList.remove('hidden');
+            
+            // Reduz tempo como penalidade por pedir ajuda
+            timer = Math.max(10, timer - 10);
+            updateTimerDisplay();
+        });
+        
+        // Iniciar quando o DOM estiver carregado
+        document.addEventListener('DOMContentLoaded', startQuiz);
+    </script>
+</body>
+</html>
+
